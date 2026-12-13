@@ -1,8 +1,6 @@
 import { useState, useCallback } from "react";
-
-import QuizCompleteImage from '../assets/quiz-complete.png';
 import Question from "./Question";
-
+import Summary from "./Summary";
 
 
 export default function Quiz({questions}){
@@ -18,10 +16,7 @@ export default function Quiz({questions}){
     const handleSkipAnswer = useCallback(() => handleSelectAnswer(null), [handleSelectAnswer]);
     
     if(activeQuestionIndex === questions.length){
-        return <div id="summary">
-            <img src={QuizCompleteImage} alt="Trophy icon" />
-            <h2>Quiz Complete</h2>
-        </div>
+        return <Summary userAnswers={userAnswers} questions={questions} />
     }
     const activeQuestion = questions[activeQuestionIndex];
     return <div id="quiz">
