@@ -1,40 +1,51 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 
 import QuizCompleteImage from '../assets/quiz-complete.png';
-import Answer from "./Answer";
+import Question from "./Question";
 
-function shuffle(){
-    return Math.random() - 0.5;
-}
+
 
 export default function Quiz({questions}){
+    const [ answerState, setAnswerState] = useState('');
     const [ userAnswers, setUserAnswers ] = useState([]);
-    const activeQuestionIndex = userAnswers.length;
-    const quizIsComplete = activeQuestionIndex === questions.length;
+    const activeQuestionIndex = answerState === '' ? userAnswers.length : userAnswers.length - 1;
 
-
-    function handleSelectAnswer(selectedAnswer) {
+    const handleSelectAnswer = useCallback((selectedAnswer) => {
+        setAnswerState('selected');
         setUserAnswers((prevAnswers) =>{
             return [...prevAnswers, selectedAnswer];
         });
-    }
-
-    if(quizIsComplete){
+        setTimeout(() =>{
+            if(selectedAnswer === questions[activeQuestionIndex].answers[0]){
+                setAnswerState('correct');
+            }else{
+                setAnswerState('wrong');
+            }
+            
+            setTimeout(() =>{
+                setAnswerState('');
+            }, 2000);
+        },1000);
+    }, [activeQuestionIndex]);
+    
+    const handleSkipAnswer = useCallback(() => handleSelectAnswer(null), [handleSelectAnswer]);
+    
+    if(activeQuestionIndex === questions.length){
         return <div id="summary">
             <img src={QuizCompleteImage} alt="Trophy icon" />
             <h2>Quiz Complete</h2>
         </div>
     }
-
     const activeQuestion = questions[activeQuestionIndex];
-    const shuffledAnswers = [...activeQuestion.answers].sort(shuffle);
-
     return <div id="quiz">
-        <div id="question">
-            <h2>{activeQuestion.text}</h2>
-            <ul id="answers">
-                {shuffledAnswers.map((answer => <Answer answer={answer} onSelectAnswer={handleSelectAnswer} />))}
-            </ul>
-        </div>
+        <Question
+            key={activeQuestionIndex}
+            question={activeQuestion.text}
+            answers={activeQuestion.answers}
+            onSelectAnswer={handleSelectAnswer}
+            selectedAnswer={userAnswers[userAnswers.length - 1]}
+            answerState={answerState}
+            onSkipAnswer={handleSkipAnswer}
+        />
     </div>
 }
