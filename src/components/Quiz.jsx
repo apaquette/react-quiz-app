@@ -6,27 +6,14 @@ import Question from "./Question";
 
 
 export default function Quiz({questions}){
-    const [ answerState, setAnswerState] = useState('');
     const [ userAnswers, setUserAnswers ] = useState([]);
-    const activeQuestionIndex = answerState === '' ? userAnswers.length : userAnswers.length - 1;
+    const activeQuestionIndex = userAnswers.length;
 
     const handleSelectAnswer = useCallback((selectedAnswer) => {
-        setAnswerState('selected');
         setUserAnswers((prevAnswers) =>{
             return [...prevAnswers, selectedAnswer];
         });
-        setTimeout(() =>{
-            if(selectedAnswer === questions[activeQuestionIndex].answers[0]){
-                setAnswerState('correct');
-            }else{
-                setAnswerState('wrong');
-            }
-            
-            setTimeout(() =>{
-                setAnswerState('');
-            }, 2000);
-        },1000);
-    }, [activeQuestionIndex]);
+    }, []);
     
     const handleSkipAnswer = useCallback(() => handleSelectAnswer(null), [handleSelectAnswer]);
     
@@ -43,9 +30,8 @@ export default function Quiz({questions}){
             question={activeQuestion.text}
             answers={activeQuestion.answers}
             onSelectAnswer={handleSelectAnswer}
-            selectedAnswer={userAnswers[userAnswers.length - 1]}
-            answerState={answerState}
             onSkipAnswer={handleSkipAnswer}
+            correctAnswer={questions[activeQuestionIndex].answers[0]}
         />
     </div>
 }
