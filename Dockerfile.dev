@@ -1,0 +1,23 @@
+ARG NODE_VERSION=22.23.3
+
+FROM docker.io/library/node:${NODE_VERSION} AS dev
+
+WORKDIR /app
+
+# Allow the node user to write to the application directory.
+RUN chown node:node /app
+
+# Copy dependency manifests first for better build caching.
+COPY --chown=node:node package*.json ./
+
+USER node
+
+# Install dependencies.
+RUN npm ci
+
+# Copy the application source.
+COPY --chown=node:node . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
