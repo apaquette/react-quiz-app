@@ -1,11 +1,11 @@
 import Header from "./components/Header";
 import Quiz from "./components/Quiz";
-import QUESTIONS from "./questions";
+import REACTQUIZ from "./quizzes/react-quiz";
 
 function App() {
     return <>
             <Header />
-            <Quiz questions={QUESTIONS} />
+            <Quiz questions={REACTQUIZ} />
         </>
 }
 
