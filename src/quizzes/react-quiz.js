@@ -1,4 +1,4 @@
-export default [
+const questions = [
   {
     id: 'q1',
     text: 'Which of the following definitions best describes React.js?',
@@ -70,3 +70,12 @@ export default [
     ],
   },
 ];
+
+const reactQuiz = {
+    id: 'react-fundamentals',
+    title: 'React Fundamentals',
+    description: 'Test your knowledge of React.',
+    questions: questions
+}
+
+export default reactQuiz;
