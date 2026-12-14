@@ -85,15 +85,6 @@ export default function QuizContextProvider({ children, questions }){
         answerState = 'selected';
     }
 
-    if (activeQuestionIndex === questions.length) {
-        return (
-            <Summary
-                userAnswers={userAnswers}
-                questions={questions}
-            />
-        );
-    }
-
 
     if(activeQuestionIndex === questions.length){
         return <Summary userAnswers={userAnswers} questions={questions} />
