@@ -1,6 +1,6 @@
 import QuizCompleteImage from '../assets/quiz-complete.png';
 
-export default function Summary({ userAnswers, questions }){
+export default function Summary({ userAnswers, questions, onBack }){
     const skippedAnswers = userAnswers.filter(answer => answer === null);
     const correctAnswers = userAnswers.filter((answer, index) => answer === questions[index].answers[0]);
 
@@ -31,6 +31,11 @@ export default function Summary({ userAnswers, questions }){
                     <span className='number'>{incorrectAnswersShare}%</span>
                     <span className='text'>incorrect</span>
                 </p>
+            </div>
+            <div className='summary-actions'>
+                <button onClick={onBack}>
+                    Back to Quizzes
+                </button>
             </div>
             <ol>
                 {userAnswers.map((answer, index) => {

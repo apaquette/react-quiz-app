@@ -7,14 +7,21 @@ import {QuizContext} from "../store/quizzes";
 
 
 
-export default function Quiz(){
+export default function Quiz({ onExitQuiz }){
     const { index, questions, userAnswers } = use(QuizContext);
 
-    if(index === questions.length){
-        return <Summary userAnswers={userAnswers} questions={questions} />
-    }
-
     return (
-        <Question key={index} />
+        <div id="quiz">
+            {index === questions.length ? (
+                <Summary 
+                    userAnswers={userAnswers} 
+                    questions={questions}
+                    onBack={onExitQuiz}
+                />
+            ) : (
+                <Question key={index} />
+            )
+            }
+        </div>
     );
 }

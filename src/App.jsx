@@ -10,9 +10,14 @@ import QuizContextProvider from "./store/quizzes";
 
 function App() {
     const [selectedQuizId, setSelectedQuizId] = useState(null);
+
     const selectedQuiz = QUIZZES.find(
         quiz => quiz.id === selectedQuizId
     );
+
+    function handleExitQuiz(){
+        setSelectedQuizId(null);
+    }
 
     return (
         <>
@@ -23,7 +28,7 @@ function App() {
                     key={selectedQuiz.id}
                     questions={selectedQuiz.questions}
                 >
-                    <Quiz />
+                    <Quiz onExitQuiz={handleExitQuiz} />
                 </QuizContextProvider>
             ) : (
                 <Home 

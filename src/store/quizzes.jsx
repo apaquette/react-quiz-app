@@ -87,8 +87,6 @@ export default function QuizContextProvider({ children, questions }){
         skipAnswer,
     };
     return <QuizContext.Provider value={contextValue}>
-        <div id="quiz">
             {children}
-        </div>
     </QuizContext.Provider>
 }
