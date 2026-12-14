@@ -1,62 +1,115 @@
+
 import QuizCompleteImage from '../assets/quiz-complete.png';
 
-export default function Summary({ userAnswers, questions, onBack }){
-    const skippedAnswers = userAnswers.filter(answer => answer === null);
-    const correctAnswers = userAnswers.filter((answer, index) => answer === questions[index].answers[0]);
-
-    const skippedAnswersShare = Math.round(
-        (skippedAnswers.length / userAnswers.length) * 100
+export default function Summary({
+    userAnswers,
+    questions,
+    onBack,
+    heading = "Quiz Complete",
+    quizTitle,
+    completedAt
+}) {
+    const skippedAnswers = userAnswers.filter(
+        answer => answer === null
     );
 
-    const correctAnswersShare = Math.round(
-        (correctAnswers.length / userAnswers.length) * 100
+    const correctAnswers = userAnswers.filter(
+        (answer, index) =>
+            answer === questions[index].answers[0]
     );
 
-    const incorrectAnswersShare = 100 - skippedAnswersShare - correctAnswersShare;
+    const totalQuestions = questions.length;
 
+    function getPercentage(count) {
+        if (totalQuestions === 0) {
+            return 0;
+        }
 
-    return <div id="summary">
+        return Math.round((count / totalQuestions) * 100);
+    }
+
+    const skippedAnswersShare = getPercentage(skippedAnswers.length);
+    const correctAnswersShare = getPercentage(correctAnswers.length);
+
+    const incorrectAnswersShare = Math.max(
+        0,
+        100 - skippedAnswersShare - correctAnswersShare
+    );
+
+    return (
+        <div id="summary">
             <img src={QuizCompleteImage} alt="Trophy icon" />
-            <h2>Quiz Complete</h2>
+
+            <h2>{heading}</h2>
+
+            {quizTitle && (
+                <p className="summary-quiz-title">
+                    {quizTitle}
+                </p>
+            )}
+
+            {completedAt && (
+                <p className="summary-completed-at">
+                    Last completed: {new Date(completedAt).toLocaleString()}
+                </p>
+            )}
+
             <div id="summary-stats">
                 <p>
-                    <span className='number'>{skippedAnswersShare}%</span>
-                    <span className='text'>skipped</span>
+                    <span className="number">{skippedAnswersShare}%</span>
+                    <span className="text">skipped</span>
                 </p>
+
                 <p>
-                    <span className='number'>{correctAnswersShare}%</span>
-                    <span className='text'>correct</span>
+                    <span className="number">{correctAnswersShare}%</span>
+                    <span className="text">correct</span>
                 </p>
+
                 <p>
-                    <span className='number'>{incorrectAnswersShare}%</span>
-                    <span className='text'>incorrect</span>
+                    <span className="number">{incorrectAnswersShare}%</span>
+                    <span className="text">incorrect</span>
                 </p>
             </div>
-            <div className='summary-actions'>
-                <button onClick={onBack}>
-                    Back to Quizzes
-                </button>
-            </div>
+            {onBack && (
+                <div className="summary-actions">
+                    <button
+                        type="button"
+                        onClick={onBack}
+                    >
+                        Back to Quizzes
+                    </button>
+                </div>
+            )}
+
             <ol>
-                {userAnswers.map((answer, index) => {
+                {questions.map((question, index) => {
+                    const answer = userAnswers[index];
+
                     let cssClass = 'user-answer';
 
-                    if(answer === null){
+                    if (answer === null) {
                         cssClass += ' skipped';
-                    }else if(answer === questions[index].answers[0]){
+                    } else if (answer === question.answers[0]) {
                         cssClass += ' correct';
-                    }else{
+                    } else {
                         cssClass += ' wrong';
                     }
 
                     return (
-                        <li key={index}>
-                            <h3>{index+1}</h3>
-                            <p className='question'>{questions[index].text}</p>
-                            <p className={cssClass}>{answer ?? 'Skipped'}</p>
+                        <li key={question.id ?? index}>
+                            <h3>{index + 1}</h3>
+
+                            <p className="question">
+                                {question.text}
+                            </p>
+
+                            <p className={cssClass}>
+                                {answer ?? 'Skipped'}
+                            </p>
                         </li>
                     );
                 })}
             </ol>
         </div>
+    );
 }

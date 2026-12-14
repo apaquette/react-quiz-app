@@ -509,6 +509,79 @@ header h1 {
     outline-offset: 3px;
 }
 
+/* Previous Quiz Results */
+
+.quiz-last-result {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  margin-top: 0.65rem;
+  padding: 0.75rem 1rem;
+
+  background: rgba(29, 4, 51, 0.5);
+  border: 1px solid rgba(193, 178, 221, 0.15);
+  border-radius: 8px;
+}
+
+.quiz-last-result p {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 0.85rem;
+  color: #c1b2dd;
+  margin: 0;
+}
+
+.quiz-review-button {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: bold;
+
+  padding: 0.4rem 0.75rem;
+
+  color: #8e76fa;
+  background: transparent;
+  border: 1px solid rgba(142, 118, 250, 0.5);
+  border-radius: 24px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease-in-out,
+    color 0.2s ease-in-out;
+}
+
+.quiz-review-button:hover,
+.quiz-review-button:focus-visible {
+  background: #9d5af5;
+  color: white;
+}
+
+.quiz-review-button:focus-visible {
+  outline: 2px solid #f8e59c;
+  outline-offset: 3px;
+}
+
+/* Summary Metadata */
+
+.summary-quiz-title {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+  color: #594276;
+  margin: 0.5rem 0;
+}
+
+.summary-completed-at {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #594276;
+  margin: 0.5rem 0 1.5rem;
+}
+
 /* Responsive Adjustments */
 
 @media (max-width: 600px) {

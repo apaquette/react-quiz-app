@@ -1,4 +1,32 @@
-export default function Home({ quizzes, onSelectQuiz }) {
+
+function getCorrectPercentage(result) {
+    const correctAnswers = result.userAnswers.filter(
+        (answer, index) =>
+            answer !== null &&
+            answer === result.questions[index]?.answers[0]
+    );
+
+    return Math.round(
+        (correctAnswers.length / result.questions.length) * 100
+    );
+}
+
+function formatDate(dateString) {
+    const date = new Date(dateString);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Unknown date";
+    }
+
+    return date.toLocaleDateString();
+}
+
+export default function Home({
+    quizzes,
+    results = {},
+    onSelectQuiz,
+    onReviewResult
+}) {
     return (
         <main id="home">
             <div className="home-heading">
@@ -8,30 +36,53 @@ export default function Home({ quizzes, onSelectQuiz }) {
 
             {quizzes.length > 0 ? (
                 <ul className="quiz-list">
-                    {quizzes.map((quiz) => (
-                        <li key={quiz.id}>
-                            <button
-                                type="button"
-                                className="quiz-card"
-                                onClick={() => onSelectQuiz(quiz.id)}
-                            >
-                                <div className="quiz-card-content">
-                                    <h3>{quiz.title}</h3>
-                                    <p>{quiz.description}</p>
-                                </div>
+                    {quizzes.map(quiz => {
+                        const result = results[quiz.id];
 
-                                <div className="quiz-card-footer">
-                                    <span className="quiz-card-count">
-                                        {quiz.questions.length} questions
-                                    </span>
+                        return (
+                            <li key={quiz.id}>
+                                <button
+                                    type="button"
+                                    className="quiz-card"
+                                    onClick={() => onSelectQuiz(quiz.id)}
+                                >
+                                    <div className="quiz-card-content">
+                                        <h3>{quiz.title}</h3>
+                                        <p>{quiz.description}</p>
+                                    </div>
 
-                                    <span className="quiz-card-action">
-                                        Start Quiz <span aria-hidden="true">→</span>
-                                    </span>
-                                </div>
-                            </button>
-                        </li>
-                    ))}
+                                    <div className="quiz-card-footer">
+                                        <span className="quiz-card-count">
+                                            {quiz.questions.length} questions
+                                        </span>
+
+                                        <span className="quiz-card-action">
+                                            Start Quiz <span aria-hidden="true">→</span>
+                                        </span>
+                                    </div>
+                                </button>
+
+                                {result && (
+                                    <div className="quiz-last-result">
+                                        <p>
+                                            Last attempt:{" "}
+                                            {formatDate(result.completedAt)}
+                                            {" · "}
+                                            {getCorrectPercentage(result)}% correct
+                                        </p>
+
+                                        <button
+                                            type="button"
+                                            className="quiz-review-button"
+                                            onClick={() => onReviewResult(quiz.id)}
+                                        >
+                                            Review Last Results
+                                        </button>
+                                    </div>
+                                )}
+                            </li>
+                        );
+                    })}
                 </ul>
             ) : (
                 <p className="home-empty">
