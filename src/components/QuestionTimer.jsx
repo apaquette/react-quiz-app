@@ -1,23 +1,49 @@
-import { useState, useEffect } from "react";
-export default function QuestionTimer({timeout, onTimeout, mode}){
+import { use, useState, useEffect } from "react";
+
+import { QuizContext } from "../store/quizzes";
+
+export default function QuestionTimer() {
+    const {
+        index,
+        selectedAnswer,
+        answerState,
+        skipAnswer
+    } = use(QuizContext);
+
+    const timeout = answerState === 'correct' || answerState === 'wrong'
+        ? 2000
+        : selectedAnswer !== '' ? 1000 : 10000;
+
     const [remainingTime, setRemainingTime] = useState(timeout);
-    
-    useEffect(() => {
-        const timer = setTimeout(onTimeout, timeout);
-        return () => {clearTimeout(timer)};
-    }, [timeout, onTimeout]);
 
+    // Manage the countdown.
     useEffect(() => {
-        const interval = setInterval(()=> {
-            setRemainingTime(prevRemainingTime => prevRemainingTime - 100);
+        setRemainingTime(timeout);
+
+        const interval = setInterval(() => {
+            setRemainingTime(prev => Math.max(0, prev - 100));
         }, 100);
-        return () => {clearInterval(interval)};
-    }, []);
 
-    return <progress 
-                id="question-time"
-                max={timeout} 
-                value={remainingTime} 
-                className={mode} 
-            />;
+        return () => clearInterval(interval);
+    }, [timeout, index]);
+
+    // Manage question skipping.
+    useEffect(() => {
+        if (selectedAnswer !== '') {
+            return;
+        }
+
+        const timer = setTimeout(skipAnswer, timeout);
+
+        return () => clearTimeout(timer);
+    }, [timeout, index, selectedAnswer, skipAnswer]);
+
+    return (
+        <progress
+            id="question-time"
+            max={timeout}
+            value={remainingTime}
+            className={answerState}
+        />
+    );
 }

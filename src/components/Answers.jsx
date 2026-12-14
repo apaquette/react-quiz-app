@@ -1,28 +1,43 @@
-import { useRef } from "react";
-import Answer from "./Answer";
+import { use, useMemo } from "react";
 
-function shuffle(){
+import Answer from "./Answer";
+import { QuizContext } from "../store/quizzes";
+
+function shuffle() {
     return Math.random() - 0.5;
 }
 
-export default function Answers({answers, selectedAnswer, answerState, onSelect}){
-    const shuffledAnswers = useRef();
+export default function Answers() {
+    const {
+        index,
+        questions,
+        selectedAnswer,
+        answerState,
+        selectAnswer
+    } = use(QuizContext);
 
-    if(!shuffledAnswers.current){
-        shuffledAnswers.current = [...answers].sort(shuffle);
-    }
+    const answers = questions[index].answers;
 
-    return <ul id="answers">
-                {shuffledAnswers.current.map(((answer) => {
-                    const isSelected = selectedAnswer === answer;
+    const shuffledAnswers = useMemo(
+        () => [...answers].sort(shuffle),
+        [index, answers]
+    );
 
-                    return <Answer
+    return (
+        <ul id="answers">
+            {shuffledAnswers.map((answer) => {
+                const isSelected = selectedAnswer === answer;
+
+                return (
+                    <Answer
                         key={answer}
-                        answer={answer} 
-                        onSelectAnswer={onSelect} 
+                        answer={answer}
+                        onSelectAnswer={selectAnswer}
                         state={isSelected ? answerState : ''}
                         disabled={selectedAnswer !== ''}
                     />
-                }))}
-            </ul>
+                );
+            })}
+        </ul>
+    );
 }
