@@ -6,23 +6,13 @@ import {
     useRef
 } from "react";
 
-import Summary from "../components/Summary";
 
 const DEFAULT_ANSWER = {
         selectedAnswer: '',
         isCorrect: null
     };
 
-export const QuizContext = createContext({
-        index: 0,
-        userAnswers: [],
-        questions: [],
-        selectedAnswer: DEFAULT_ANSWER.selectedAnswer,
-        answerState: '',
-        selectAnswer: () => {},
-        skipAnswer: () => {},
-    }
-)
+export const QuizContext = createContext(null);
 
 export default function QuizContextProvider({ children, questions }){
     const [ userAnswers, setUserAnswers ] = useState([]);
@@ -83,11 +73,6 @@ export default function QuizContextProvider({ children, questions }){
         answerState = answer.isCorrect ? 'correct' : 'wrong';
     } else if (answer.selectedAnswer) {
         answerState = 'selected';
-    }
-
-
-    if(activeQuestionIndex === questions.length){
-        return <Summary userAnswers={userAnswers} questions={questions} />
     }
     
     const contextValue = {
