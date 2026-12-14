@@ -51,7 +51,7 @@ export default function QuizContextProvider({ children, questions }){
         revealTimer.current = setTimeout(() => {
             setAnswer({
                 selectedAnswer,
-                isCorrect: selectAnswer === correctAnswer
+                isCorrect: selectedAnswer === correctAnswer
             });
 
             submitTimer.current = setTimeout(() => {
